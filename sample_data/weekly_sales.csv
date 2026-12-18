@@ -1,0 +1,185 @@
+product_id,product_name,week_date,units_sold,net_sales,stockout_flag
+SKU-CHOC-001,Galaxy & M&M's Party Mix Pack (500g),2026-09-07,51,407.49,false
+SKU-CHOC-001,Galaxy & M&M's Party Mix Pack (500g),2026-09-14,48,383.52,false
+SKU-CHOC-001,Galaxy & M&M's Party Mix Pack (500g),2026-09-21,53,423.47,false
+SKU-CHOC-001,Galaxy & M&M's Party Mix Pack (500g),2026-09-28,56,447.44,false
+SKU-CHOC-001,Galaxy & M&M's Party Mix Pack (500g),2026-10-05,55,439.45,false
+SKU-CHOC-001,Galaxy & M&M's Party Mix Pack (500g),2026-10-12,57,455.43,false
+SKU-CHOC-001,Galaxy & M&M's Party Mix Pack (500g),2026-10-19,54,431.46,false
+SKU-CHOC-001,Galaxy & M&M's Party Mix Pack (500g),2026-10-26,53,423.47,false
+SKU-CHOC-001,Galaxy & M&M's Party Mix Pack (500g),2026-11-02,58,463.42,false
+SKU-CHOC-001,Galaxy & M&M's Party Mix Pack (500g),2026-11-09,56,447.44,false
+SKU-CHOC-001,Galaxy & M&M's Party Mix Pack (500g),2026-11-16,56,447.44,false
+SKU-CHOC-001,Galaxy & M&M's Party Mix Pack (500g),2026-11-23,60,479.4,false
+SKU-CHOC-001,Galaxy & M&M's Party Mix Pack (500g),2026-11-30,51,407.49,false
+SKU-CHOC-001,Galaxy & M&M's Party Mix Pack (500g),2026-12-07,64,511.36,true
+SKU-CHOC-002,Snickers Fun Size Celebration Bag,2026-09-07,47,305.03,false
+SKU-CHOC-002,Snickers Fun Size Celebration Bag,2026-09-14,51,330.99,false
+SKU-CHOC-002,Snickers Fun Size Celebration Bag,2026-09-21,41,266.09,false
+SKU-CHOC-002,Snickers Fun Size Celebration Bag,2026-09-28,42,272.58,false
+SKU-CHOC-002,Snickers Fun Size Celebration Bag,2026-10-05,41,266.09,false
+SKU-CHOC-002,Snickers Fun Size Celebration Bag,2026-10-12,45,292.05,false
+SKU-CHOC-002,Snickers Fun Size Celebration Bag,2026-10-19,48,311.52,false
+SKU-CHOC-002,Snickers Fun Size Celebration Bag,2026-10-26,49,318.01,false
+SKU-CHOC-002,Snickers Fun Size Celebration Bag,2026-11-02,41,266.09,false
+SKU-CHOC-002,Snickers Fun Size Celebration Bag,2026-11-09,46,298.54,false
+SKU-CHOC-002,Snickers Fun Size Celebration Bag,2026-11-16,50,324.5,false
+SKU-CHOC-002,Snickers Fun Size Celebration Bag,2026-11-23,47,305.03,false
+SKU-CHOC-002,Snickers Fun Size Celebration Bag,2026-11-30,44,285.56,false
+SKU-CHOC-002,Snickers Fun Size Celebration Bag,2026-12-07,44,285.56,false
+SKU-SOUP-101,Campbell's Chunky Classic Chicken Soup,2026-09-07,59,205.91,false
+SKU-SOUP-101,Campbell's Chunky Classic Chicken Soup,2026-09-14,60,209.4,false
+SKU-SOUP-101,Campbell's Chunky Classic Chicken Soup,2026-09-21,57,198.93,false
+SKU-SOUP-101,Campbell's Chunky Classic Chicken Soup,2026-09-28,60,209.4,false
+SKU-SOUP-101,Campbell's Chunky Classic Chicken Soup,2026-10-05,56,195.44,false
+SKU-SOUP-101,Campbell's Chunky Classic Chicken Soup,2026-10-12,53,184.97,false
+SKU-SOUP-101,Campbell's Chunky Classic Chicken Soup,2026-10-19,62,216.38,false
+SKU-SOUP-101,Campbell's Chunky Classic Chicken Soup,2026-10-26,59,205.91,false
+SKU-SOUP-101,Campbell's Chunky Classic Chicken Soup,2026-11-02,66,230.34,false
+SKU-SOUP-101,Campbell's Chunky Classic Chicken Soup,2026-11-09,66,230.34,false
+SKU-SOUP-101,Campbell's Chunky Classic Chicken Soup,2026-11-16,60,209.4,false
+SKU-SOUP-101,Campbell's Chunky Classic Chicken Soup,2026-11-23,65,226.85,false
+SKU-SOUP-101,Campbell's Chunky Classic Chicken Soup,2026-11-30,61,212.89,false
+SKU-SOUP-101,Campbell's Chunky Classic Chicken Soup,2026-12-07,65,226.85,false
+SKU-BEV-201,ElectroSpark Hydration 12-Pack,2026-09-07,46,597.54,false
+SKU-BEV-201,ElectroSpark Hydration 12-Pack,2026-09-14,41,532.59,false
+SKU-BEV-201,ElectroSpark Hydration 12-Pack,2026-09-21,41,532.59,false
+SKU-BEV-201,ElectroSpark Hydration 12-Pack,2026-09-28,39,506.61,false
+SKU-BEV-201,ElectroSpark Hydration 12-Pack,2026-10-05,41,532.59,false
+SKU-BEV-201,ElectroSpark Hydration 12-Pack,2026-10-12,44,571.56,false
+SKU-BEV-201,ElectroSpark Hydration 12-Pack,2026-10-19,41,532.59,false
+SKU-BEV-201,ElectroSpark Hydration 12-Pack,2026-10-26,45,584.55,false
+SKU-BEV-201,ElectroSpark Hydration 12-Pack,2026-11-02,50,649.5,false
+SKU-BEV-201,ElectroSpark Hydration 12-Pack,2026-11-09,47,610.53,false
+SKU-BEV-201,ElectroSpark Hydration 12-Pack,2026-11-16,49,636.51,false
+SKU-BEV-201,ElectroSpark Hydration 12-Pack,2026-11-23,50,649.5,false
+SKU-BEV-201,ElectroSpark Hydration 12-Pack,2026-11-30,46,597.54,false
+SKU-BEV-201,ElectroSpark Hydration 12-Pack,2026-12-07,44,571.56,false
+SKU-HOSP-301,Marriott Guest Gourmet Snack Box,2026-09-07,35,367.5,false
+SKU-HOSP-301,Marriott Guest Gourmet Snack Box,2026-09-14,37,388.5,false
+SKU-HOSP-301,Marriott Guest Gourmet Snack Box,2026-09-21,35,367.5,false
+SKU-HOSP-301,Marriott Guest Gourmet Snack Box,2026-09-28,39,409.5,false
+SKU-HOSP-301,Marriott Guest Gourmet Snack Box,2026-10-05,33,346.5,false
+SKU-HOSP-301,Marriott Guest Gourmet Snack Box,2026-10-12,38,399.0,false
+SKU-HOSP-301,Marriott Guest Gourmet Snack Box,2026-10-19,37,388.5,false
+SKU-HOSP-301,Marriott Guest Gourmet Snack Box,2026-10-26,36,378.0,false
+SKU-HOSP-301,Marriott Guest Gourmet Snack Box,2026-11-02,35,367.5,false
+SKU-HOSP-301,Marriott Guest Gourmet Snack Box,2026-11-09,40,420.0,false
+SKU-HOSP-301,Marriott Guest Gourmet Snack Box,2026-11-16,36,378.0,false
+SKU-HOSP-301,Marriott Guest Gourmet Snack Box,2026-11-23,37,388.5,false
+SKU-HOSP-301,Marriott Guest Gourmet Snack Box,2026-11-30,40,420.0,false
+SKU-HOSP-301,Marriott Guest Gourmet Snack Box,2026-12-07,32,336.0,false
+SKU-SOUP-102,Campbell's Tomato & Basil Bisque (6-Pack),2026-09-07,37,277.13,false
+SKU-SOUP-102,Campbell's Tomato & Basil Bisque (6-Pack),2026-09-14,34,254.66,false
+SKU-SOUP-102,Campbell's Tomato & Basil Bisque (6-Pack),2026-09-21,36,269.64,false
+SKU-SOUP-102,Campbell's Tomato & Basil Bisque (6-Pack),2026-09-28,34,254.66,false
+SKU-SOUP-102,Campbell's Tomato & Basil Bisque (6-Pack),2026-10-05,38,284.62,false
+SKU-SOUP-102,Campbell's Tomato & Basil Bisque (6-Pack),2026-10-12,33,247.17,false
+SKU-SOUP-102,Campbell's Tomato & Basil Bisque (6-Pack),2026-10-19,31,232.19,false
+SKU-SOUP-102,Campbell's Tomato & Basil Bisque (6-Pack),2026-10-26,33,247.17,false
+SKU-SOUP-102,Campbell's Tomato & Basil Bisque (6-Pack),2026-11-02,36,269.64,false
+SKU-SOUP-102,Campbell's Tomato & Basil Bisque (6-Pack),2026-11-09,37,277.13,false
+SKU-SOUP-102,Campbell's Tomato & Basil Bisque (6-Pack),2026-11-16,34,254.66,false
+SKU-SOUP-102,Campbell's Tomato & Basil Bisque (6-Pack),2026-11-23,38,284.62,false
+SKU-SOUP-102,Campbell's Tomato & Basil Bisque (6-Pack),2026-11-30,32,239.68,false
+SKU-SOUP-102,Campbell's Tomato & Basil Bisque (6-Pack),2026-12-07,37,277.13,false
+SKU-BEV-202,Artisan Cold Brew Coffee Can (250ml),2026-09-07,39,128.31,false
+SKU-BEV-202,Artisan Cold Brew Coffee Can (250ml),2026-09-14,41,134.89,false
+SKU-BEV-202,Artisan Cold Brew Coffee Can (250ml),2026-09-21,47,154.63,false
+SKU-BEV-202,Artisan Cold Brew Coffee Can (250ml),2026-09-28,49,161.21,false
+SKU-BEV-202,Artisan Cold Brew Coffee Can (250ml),2026-10-05,40,131.6,false
+SKU-BEV-202,Artisan Cold Brew Coffee Can (250ml),2026-10-12,40,131.6,false
+SKU-BEV-202,Artisan Cold Brew Coffee Can (250ml),2026-10-19,43,141.47,false
+SKU-BEV-202,Artisan Cold Brew Coffee Can (250ml),2026-10-26,47,154.63,false
+SKU-BEV-202,Artisan Cold Brew Coffee Can (250ml),2026-11-02,48,157.92,false
+SKU-BEV-202,Artisan Cold Brew Coffee Can (250ml),2026-11-09,47,154.63,false
+SKU-BEV-202,Artisan Cold Brew Coffee Can (250ml),2026-11-16,46,151.34,false
+SKU-BEV-202,Artisan Cold Brew Coffee Can (250ml),2026-11-23,45,148.05,false
+SKU-BEV-202,Artisan Cold Brew Coffee Can (250ml),2026-11-30,44,144.76,false
+SKU-BEV-202,Artisan Cold Brew Coffee Can (250ml),2026-12-07,39,128.31,false
+SKU-DAIR-401,FreshChain Greek Protein Yogurt Cup,2026-09-07,38,94.62,false
+SKU-DAIR-401,FreshChain Greek Protein Yogurt Cup,2026-09-14,42,104.58,false
+SKU-DAIR-401,FreshChain Greek Protein Yogurt Cup,2026-09-21,41,102.09,false
+SKU-DAIR-401,FreshChain Greek Protein Yogurt Cup,2026-09-28,39,97.11,false
+SKU-DAIR-401,FreshChain Greek Protein Yogurt Cup,2026-10-05,34,84.66,false
+SKU-DAIR-401,FreshChain Greek Protein Yogurt Cup,2026-10-12,37,92.13,false
+SKU-DAIR-401,FreshChain Greek Protein Yogurt Cup,2026-10-19,37,92.13,false
+SKU-DAIR-401,FreshChain Greek Protein Yogurt Cup,2026-10-26,39,97.11,false
+SKU-DAIR-401,FreshChain Greek Protein Yogurt Cup,2026-11-02,40,99.6,false
+SKU-DAIR-401,FreshChain Greek Protein Yogurt Cup,2026-11-09,36,89.64,false
+SKU-DAIR-401,FreshChain Greek Protein Yogurt Cup,2026-11-16,36,89.64,false
+SKU-DAIR-401,FreshChain Greek Protein Yogurt Cup,2026-11-23,41,102.09,false
+SKU-DAIR-401,FreshChain Greek Protein Yogurt Cup,2026-11-30,37,92.13,false
+SKU-DAIR-401,FreshChain Greek Protein Yogurt Cup,2026-12-07,36,89.64,false
+SKU-SOUP-103,Seasonal Pumpkin Spice Broth Carton,2026-09-07,10,44.9,false
+SKU-SOUP-103,Seasonal Pumpkin Spice Broth Carton,2026-09-14,11,49.39,false
+SKU-SOUP-103,Seasonal Pumpkin Spice Broth Carton,2026-09-21,14,62.86,false
+SKU-SOUP-103,Seasonal Pumpkin Spice Broth Carton,2026-09-28,12,53.88,false
+SKU-SOUP-103,Seasonal Pumpkin Spice Broth Carton,2026-10-05,14,62.86,false
+SKU-SOUP-103,Seasonal Pumpkin Spice Broth Carton,2026-10-12,13,58.37,false
+SKU-SOUP-103,Seasonal Pumpkin Spice Broth Carton,2026-10-19,10,44.9,false
+SKU-SOUP-103,Seasonal Pumpkin Spice Broth Carton,2026-10-26,12,53.88,false
+SKU-SOUP-103,Seasonal Pumpkin Spice Broth Carton,2026-11-02,13,58.37,false
+SKU-SOUP-103,Seasonal Pumpkin Spice Broth Carton,2026-11-09,10,44.9,false
+SKU-SOUP-103,Seasonal Pumpkin Spice Broth Carton,2026-11-16,10,44.9,false
+SKU-SOUP-103,Seasonal Pumpkin Spice Broth Carton,2026-11-23,13,58.37,false
+SKU-SOUP-103,Seasonal Pumpkin Spice Broth Carton,2026-11-30,10,44.9,false
+SKU-SOUP-103,Seasonal Pumpkin Spice Broth Carton,2026-12-07,12,53.88,false
+SKU-BEV-203,Summer Citrus Botanical Cooler (6-Pack),2026-09-07,8,58.32,false
+SKU-BEV-203,Summer Citrus Botanical Cooler (6-Pack),2026-09-14,10,72.9,false
+SKU-BEV-203,Summer Citrus Botanical Cooler (6-Pack),2026-09-21,8,58.32,false
+SKU-BEV-203,Summer Citrus Botanical Cooler (6-Pack),2026-09-28,9,65.61,false
+SKU-BEV-203,Summer Citrus Botanical Cooler (6-Pack),2026-10-05,9,65.61,false
+SKU-BEV-203,Summer Citrus Botanical Cooler (6-Pack),2026-10-12,12,87.48,false
+SKU-BEV-203,Summer Citrus Botanical Cooler (6-Pack),2026-10-19,11,80.19,false
+SKU-BEV-203,Summer Citrus Botanical Cooler (6-Pack),2026-10-26,9,65.61,false
+SKU-BEV-203,Summer Citrus Botanical Cooler (6-Pack),2026-11-02,11,80.19,false
+SKU-BEV-203,Summer Citrus Botanical Cooler (6-Pack),2026-11-09,12,87.48,false
+SKU-BEV-203,Summer Citrus Botanical Cooler (6-Pack),2026-11-16,11,80.19,false
+SKU-BEV-203,Summer Citrus Botanical Cooler (6-Pack),2026-11-23,12,87.48,false
+SKU-BEV-203,Summer Citrus Botanical Cooler (6-Pack),2026-11-30,12,87.48,false
+SKU-BEV-203,Summer Citrus Botanical Cooler (6-Pack),2026-12-07,8,58.32,false
+SKU-CHOC-003,Mint Dark Chocolate Bar (100g),2026-09-07,12,35.88,false
+SKU-CHOC-003,Mint Dark Chocolate Bar (100g),2026-09-14,13,38.87,false
+SKU-CHOC-003,Mint Dark Chocolate Bar (100g),2026-09-21,13,38.87,false
+SKU-CHOC-003,Mint Dark Chocolate Bar (100g),2026-09-28,16,47.84,false
+SKU-CHOC-003,Mint Dark Chocolate Bar (100g),2026-10-05,14,41.86,false
+SKU-CHOC-003,Mint Dark Chocolate Bar (100g),2026-10-12,12,35.88,false
+SKU-CHOC-003,Mint Dark Chocolate Bar (100g),2026-10-19,16,47.84,false
+SKU-CHOC-003,Mint Dark Chocolate Bar (100g),2026-10-26,13,38.87,false
+SKU-CHOC-003,Mint Dark Chocolate Bar (100g),2026-11-02,12,35.88,false
+SKU-CHOC-003,Mint Dark Chocolate Bar (100g),2026-11-09,15,44.85,false
+SKU-CHOC-003,Mint Dark Chocolate Bar (100g),2026-11-16,12,35.88,false
+SKU-CHOC-003,Mint Dark Chocolate Bar (100g),2026-11-23,12,35.88,false
+SKU-CHOC-003,Mint Dark Chocolate Bar (100g),2026-11-30,12,35.88,false
+SKU-CHOC-003,Mint Dark Chocolate Bar (100g),2026-12-07,14,41.86,false
+SKU-DAIR-402,Chilled Oat Barista Blend (1L),2026-09-07,29,124.41,false
+SKU-DAIR-402,Chilled Oat Barista Blend (1L),2026-09-14,33,141.57,false
+SKU-DAIR-402,Chilled Oat Barista Blend (1L),2026-09-21,31,132.99,false
+SKU-DAIR-402,Chilled Oat Barista Blend (1L),2026-09-28,30,128.7,false
+SKU-DAIR-402,Chilled Oat Barista Blend (1L),2026-10-05,33,141.57,false
+SKU-DAIR-402,Chilled Oat Barista Blend (1L),2026-10-12,34,145.86,false
+SKU-DAIR-402,Chilled Oat Barista Blend (1L),2026-10-19,33,141.57,false
+SKU-DAIR-402,Chilled Oat Barista Blend (1L),2026-10-26,30,128.7,false
+SKU-DAIR-402,Chilled Oat Barista Blend (1L),2026-11-02,33,141.57,false
+SKU-DAIR-402,Chilled Oat Barista Blend (1L),2026-11-09,33,141.57,false
+SKU-DAIR-402,Chilled Oat Barista Blend (1L),2026-11-16,35,150.15,false
+SKU-DAIR-402,Chilled Oat Barista Blend (1L),2026-11-23,31,132.99,false
+SKU-DAIR-402,Chilled Oat Barista Blend (1L),2026-11-30,33,141.57,false
+SKU-DAIR-402,Chilled Oat Barista Blend (1L),2026-12-07,35,150.15,false
+SKU-HOSP-302,Executive Lounge Roasted Nut Jar,2026-09-07,25,187.25,false
+SKU-HOSP-302,Executive Lounge Roasted Nut Jar,2026-09-14,21,157.29,false
+SKU-HOSP-302,Executive Lounge Roasted Nut Jar,2026-09-21,25,187.25,false
+SKU-HOSP-302,Executive Lounge Roasted Nut Jar,2026-09-28,24,179.76,false
+SKU-HOSP-302,Executive Lounge Roasted Nut Jar,2026-10-05,23,172.27,false
+SKU-HOSP-302,Executive Lounge Roasted Nut Jar,2026-10-12,25,187.25,false
+SKU-HOSP-302,Executive Lounge Roasted Nut Jar,2026-10-19,21,157.29,false
+SKU-HOSP-302,Executive Lounge Roasted Nut Jar,2026-10-26,21,157.29,false
+SKU-HOSP-302,Executive Lounge Roasted Nut Jar,2026-11-02,24,179.76,false
+SKU-HOSP-302,Executive Lounge Roasted Nut Jar,2026-11-09,24,179.76,false
+SKU-HOSP-302,Executive Lounge Roasted Nut Jar,2026-11-16,23,172.27,false
+SKU-HOSP-302,Executive Lounge Roasted Nut Jar,2026-11-23,23,172.27,false
+SKU-HOSP-302,Executive Lounge Roasted Nut Jar,2026-11-30,25,187.25,false
+SKU-HOSP-302,Executive Lounge Roasted Nut Jar,2026-12-07,27,202.23,false
+SKU-CHOC-004,Limited Reserve Truffle Gift Tin,2026-11-30,31,526.69,false
+SKU-CHOC-004,Limited Reserve Truffle Gift Tin,2026-12-07,28,475.72,false

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DemandSense AI — UC-47 Inventory Optimizer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Auth Overlay -->
+  <div id="login-screen" class="login-overlay">
+    <div class="login-card">
+      <div class="brand-header">
+        <div class="brand-badge">UC-47 • DATA + AI</div>
+        <h1>DemandSense AI</h1>
+        <p>Retail Inventory Forecasting &amp; Smart Purchase Order Automation</p>
+      </div>
+      <form id="login-form" class="login-form">
+        <div class="field">
+          <label for="login-username">Username</label>
+          <input id="login-username" type="text" placeholder="e.g. admin, manager, buyer" required />
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" type="password" placeholder="Enter password" required />
+        </div>
+        <div id="login-error" class="alert alert-error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In to Operations Console</button>
+      </form>
+      <div class="quick-roles">
+        <div class="quick-roles-title">Quick Demo Role Sign-In</div>
+        <div class="role-grid">
+          <button type="button" class="role-chip" data-user="admin" data-pass="admin123">
+            <strong>Admin</strong><span>Upload &amp; Config</span>
+          </button>
+          <button type="button" class="role-chip" data-user="manager" data-pass="manager123">
+            <strong>Store Manager</strong><span>Forecast &amp; Drafts</span>
+          </button>
+          <button type="button" class="role-chip" data-user="buyer" data-pass="buyer123">
+            <strong>Store Buyer</strong><span>1-Click PO Approval</span>
+          </button>
+          <button type="button" class="role-chip" data-user="auditor" data-pass="auditor123">
+            <strong>Auditor</strong><span>Audit &amp; Monitoring</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App Shell -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="logo-mark">DS</div>
+        <div>
+          <div class="logo-title">DemandSense AI</div>
+          <div class="logo-sub">UC-47 Inventory Agent</div>
+        </div>
+      </div>
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="dashboard">Dashboard</button>
+        <button class="nav-item" data-tab="ingest">Upload &amp; Forecast</button>
+        <button class="nav-item" data-tab="forecasts">AI Forecasts</button>
+        <button class="nav-item" data-tab="reorders">Reorder Queue <span id="badge-reorders" class="nav-badge">0</span></button>
+        <button class="nav-item" data-tab="overstock">Overstock Clearance <span id="badge-overstock" class="nav-badge warn">0</span></button>
+        <button class="nav-item" data-tab="purchase-orders">PO Drafts &amp; Review <span id="badge-pos" class="nav-badge">0</span></button>
+        <button class="nav-item" data-tab="emails">Email Outbox</button>
+        <button class="nav-item" data-tab="audit">Audit &amp; Settings</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-pill">
+          <div id="user-avatar" class="user-avatar">A</div>
+          <div class="user-meta">
+            <div id="user-fullname" class="user-name">User</div>
+            <div id="user-role-badge" class="role-pill">role</div>
+          </div>
+        </div>
+        <div class="switch-row">
+          <button id="btn-switch-buyer" class="btn btn-xs btn-ghost" title="Quick switch to Buyer for PO approval">Switch to Buyer</button>
+          <button id="btn-logout" class="btn btn-xs btn-outline">Sign Out</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h2 id="page-title">Executive Operations Dashboard</h2>
+          <p id="page-subtitle" class="subtitle">Real-time demand sensing, stockout protection, and buyer-controlled PO automation</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-quick-demo" class="btn btn-secondary btn-sm">Run Full Demo Pipeline</button>
+          <button id="btn-refresh-all" class="btn btn-outline btn-sm">Refresh Data</button>
+        </div>
+      </header>
+
+      <div id="toast-container" class="toast-container"></div>
+
+      <!-- TAB 1: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel active">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">SKUs Analyzed</div>
+            <div id="kpi-skus" class="kpi-value">0</div>
+            <div id="kpi-skus-sub" class="kpi-sub">Catalog: 0 SKUs</div>
+          </div>
+          <div class="kpi-card danger">
+            <div class="kpi-label">Stockout Risk SKUs</div>
+            <div id="kpi-stockout" class="kpi-value">0</div>
+            <div id="kpi-high-sub" class="kpi-sub">0 High Priority</div>
+          </div>
+          <div class="kpi-card primary">
+            <div class="kpi-label">Suggested Reorder Value</div>
+            <div id="kpi-reorder-val" class="kpi-value">$0.00</div>
+            <div class="kpi-sub">Supplier-constrained (MOQ/Pack)</div>
+          </div>
+          <div class="kpi-card warn">
+            <div class="kpi-label">Overstock Clearance</div>
+            <div id="kpi-overstock" class="kpi-value">0</div>
+            <div id="kpi-overstock-val" class="kpi-sub">$0.00 excess capital</div>
+          </div>
+          <div class="kpi-card success">
+            <div class="kpi-label">Pending Buyer POs</div>
+            <div id="kpi-pending-pos" class="kpi-value">0</div>
+            <div id="kpi-approved-sub" class="kpi-sub">0 Approved</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Demand Forecast vs. Available Stock (Top SKUs)</h3>
+              <span id="dash-run-pill" class="pill">No run yet</span>
+            </div>
+            <div id="demand-chart-box" class="chart-box">
+              <div class="empty-state">Load sample data or upload spreadsheets and run the AI Forecast to visualize SKU demand vs. stock cover.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3>Upcoming Local Events &amp; Holidays in Horizon</h3>
+              <span class="pill info">Demand Signals</span>
+            </div>
+            <div id="dash-events-list" class="events-list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Urgent Replenishment Priorities</h3>
+            <button class="btn btn-sm btn-outline" onclick="switchTab('reorders')">View Full Reorder Queue</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Priority</th>
+                  <th>SKU</th>
+                  <th>Supplier</th>
+                  <th>Usable Stock</th>
+                  <th>Cover</th>
+                  <th>Suggested Qty</th>
+                  <th>Est. Cost</th>
+                  <th>Decision Rationale</th>
+                </tr>
+              </thead>
+              <tbody id="dash-urgent-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: UPLOAD & FORECAST -->
+      <section id="tab-ingest" class="tab-panel">
+        <div class="card highlight-card">
+          <div class="card-header">
+            <div>
+              <h3>Step 1: Ingest Weekly Sales &amp; Upcoming Events Spreadsheets</h3>
+              <p class="muted">Accepts CSV or Excel (.xlsx). Strict schema validation, SHA-256 batch hashing, and macro-safe parsing.</p>
+            </div>
+            <button id="btn-load-sample" class="btn btn-primary">Load UC-47 Demo Datasets (CSV)</button>
+          </div>
+
+          <div class="grid-2">
+            <div class="upload-box">
+              <h4>Weekly Sales Sheet</h4>
+              <p class="muted">Required: <code>product_id</code>, <code>product_name</code>, <code>week_date</code>, <code>units_sold</code></p>
+              <input id="file-sales" type="file" accept=".csv,.xlsx" />
+              <div class="upload-actions">
+                <button id="btn-upload-sales" class="btn btn-secondary btn-sm">Upload Sales Sheet</button>
+                <a class="link-btn" href="#" onclick="downloadTemplate('sales','csv');return false;">CSV Template</a>
+                <a class="link-btn" href="#" onclick="downloadTemplate('sales','xlsx');return false;">XLSX Template</a>
+              </div>
+              <div id="sales-upload-report" class="upload-report hidden"></div>
+            </div>
+
+            <div class="upload-box">
+              <h4>Upcoming Local Events / Holidays Sheet</h4>
+              <p class="muted">Required: <code>event_name</code>, <code>date</code> • Optional: <code>relevant_category</code>, <code>impact_factor</code></p>
+              <input id="file-events" type="file" accept=".csv,.xlsx" />
+              <div class="upload-actions">
+                <button id="btn-upload-events" class="btn btn-secondary btn-sm">Upload Events Sheet</button>
+                <a class="link-btn" href="#" onclick="downloadTemplate('events','csv');return false;">CSV Template</a>
+                <a class="link-btn" href="#" onclick="downloadTemplate('events','xlsx');return false;">XLSX Template</a>
+              </div>
+              <div id="events-upload-report" class="upload-report hidden"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Step 2: Run AI Demand Forecasting &amp; Deterministic Inventory Rules</h3>
+              <p class="muted">Chronological holdout evaluation across Moving Average, Exponential Smoothing &amp; Random Forest Regressor.</p>
+            </div>
+          </div>
+          <div class="pipeline-controls">
+            <div class="field inline">
+              <label for="forecast-horizon">Planning Horizon</label>
+              <select id="forecast-horizon">
+                <option value="7">7 Days (1 Week)</option>
+                <option value="14" selected>14 Days (2 Weeks - Recommended)</option>
+                <option value="21">21 Days (3 Weeks)</option>
+                <option value="28">28 Days (4 Weeks)</option>
+              </select>
+            </div>
+            <div class="field inline">
+              <label for="forecast-strategy">AI Model Strategy</label>
+              <select id="forecast-strategy">
+                <option value="auto" selected>Auto Select Best (Lowest MAE)</option>
+                <option value="random_forest">Random Forest Regressor</option>
+                <option value="exponential_smoothing">Exponential Smoothing (Holt)</option>
+                <option value="moving_average">Weighted Moving Average</option>
+              </select>
+            </div>
+            <button id="btn-run-forecast" class="btn btn-primary">Run AI Forecast Pipeline</button>
+            <button id="btn-generate-pos" class="btn btn-success">Generate Supplier PO Drafts &amp; Email Buyer</button>
+          </div>
+          <div id="forecast-run-summary" class="run-summary hidden"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3>Recent Spreadsheet Import Batches</h3>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Batch ID</th>
+                  <th>Type</th>
+                  <th>Filename</th>
+                  <th>Accepted / Total</th>
+                  <th>Rejected</th>
+                  <th>Status</th>
+                  <th>SHA-256 Hash</th>
+                </tr>
+              </thead>
+              <tbody id="batches-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: AI FORECASTS -->
+      <section id="tab-forecasts" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>SKU-Level AI Demand Forecasts</h3>
+              <p id="forecast-meta-line" class="muted">Select or run a forecast pipeline to view chronological model metrics and event adjustments.</p>
+            </div>
+            <div id="model-comparison-pills" class="pills-row"></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>SKU</th>
+                  <th>Category</th>
+                  <th>Model Used</th>
+                  <th>Baseline</th>
+                  <th>Event Uplift</th>
+                  <th>Predicted</th>
+                  <th>Daily Rate</th>
+                  <th>MAE / WAPE</th>
+                  <th>Confidence &amp; Events</th>
+                </tr>
+              </thead>
+              <tbody id="forecasts-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: REORDER QUEUE -->
+      <section id="tab-reorders" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Prioritized Stockout-Risk &amp; Reorder Queue</h3>
+              <p class="muted">Calculated deterministically using Usable Stock, Lead Time, Safety Stock, Confirmed Open Orders, MOQ, and Pack Size.</p>
+            </div>
+            <div class="header-tools">
+              <select id="filter-reorder-priority" class="select-sm">
+                <option value="">All Priorities</option>
+                <option value="HIGH">HIGH Priority</option>
+                <option value="MEDIUM">MEDIUM Priority</option>
+                <option value="LOW">LOW Priority</option>
+              </select>
+              <button id="btn-export-csv" class="btn btn-outline btn-sm">Export CSV</button>
+              <button id="btn-draft-from-queue" class="btn btn-primary btn-sm">Create PO Drafts</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Priority</th>
+                  <th>Score</th>
+                  <th>SKU / Product</th>
+                  <th>Supplier (LT)</th>
+                  <th>Usable + Open</th>
+                  <th>ROP / Target</th>
+                  <th>Cover</th>
+                  <th>Suggested Qty</th>
+                  <th>Est. Cost</th>
+                  <th>Calculation Rationale</th>
+                </tr>
+              </thead>
+              <tbody id="reorders-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: OVERSTOCK CLEARANCE -->
+      <section id="tab-overstock" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Overstock &amp; Clearance Review Queue</h3>
+              <p class="muted">Items exceeding Target Stock Level threshold. Flagged for buyer/merchandiser clearance review (no automatic price markdown).</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Priority</th>
+                  <th>SKU / Product</th>
+                  <th>Category</th>
+                  <th>Usable + Incoming</th>
+                  <th>Target Stock</th>
+                  <th>Projected Surplus</th>
+                  <th>Days of Cover</th>
+                  <th>Excess Value</th>
+                  <th>Clearance Rationale</th>
+                </tr>
+              </thead>
+              <tbody id="overstock-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: PO DRAFTS & ONE-CLICK REVIEW -->
+      <section id="tab-purchase-orders" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Supplier-Grouped Purchase Order Drafts</h3>
+              <p class="muted">Only an authenticated Store Buyer can edit quantities or approve/reject a PO draft. All decisions are version-locked &amp; idempotent.</p>
+            </div>
+            <button id="btn-new-drafts" class="btn btn-primary btn-sm">Generate Drafts from Latest Run</button>
+          </div>
+          <div id="po-list-container" class="po-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB 7: EMAIL OUTBOX -->
+      <section id="tab-emails" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h3>Buyer Notification Email Outbox</h3>
+              <p class="muted">Prioritized PO draft emails sent (or queued locally when SMTP is unconfigured). Click the secure review link to test One-Click Buyer Confirmation.</p>
+            </div>
+          </div>
+          <div id="emails-container" class="email-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 8: AUDIT & SETTINGS -->
+      <section id="tab-audit" class="tab-panel">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <h3>Inventory &amp; Priority Engine Settings (Admin)</h3>
+              <button id="btn-save-config" class="btn btn-primary btn-sm">Save Parameters</button>
+            </div>
+            <div id="config-form" class="config-grid"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h3>Immutable Audit &amp; Decision Log</h3>
+            </div>
+            <div class="table-wrap max-h">
+              <table class="data-table compact">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Actor (Role)</th>
+                    <th>Action</th>
+                    <th>PO / Ref</th>
+                    <th>Details</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Secure Email Review Modal -->
+  <div id="review-modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="pill info">Secure Single-Use Email Review Link</span>
+          <h3 id="review-modal-title">Purchase Order Review</h3>
+        </div>
+        <button id="btn-close-review" class="btn btn-xs btn-outline">Close</button>
+      </div>
+      <div class="security-banner">
+        <strong>Human-in-the-Loop Security Notice:</strong> Opening this email review link inspects the draft and <strong>never</strong> auto-approves an order. Explicit Buyer confirmation is required.
+      </div>
+      <div id="review-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
